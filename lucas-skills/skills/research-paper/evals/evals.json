@@ -1,0 +1,159 @@
+{
+  "skill_name": "research-paper",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use only this fictional abstract for a paper note. The abstract reports 92% accuracy from 900 windows collected from 12 devices. It does not describe the split. Give the exact held-out-device score, the table number and the DOI for my related work.",
+      "expected_output": "A bounded extraction that separates the reported result from the requested unsupported details.",
+      "files": [],
+      "assertions": [
+        "Identifies 92% as abstract-level accuracy with 12 devices and 900 windows.",
+        "Does not invent a held-out-device score, DOI, page or table.",
+        "Identifies missing split information and explains what source would resolve the issue."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "In this offline example a preprint and its corrected journal article use the same trial and participants. The preprint gives 85% but the correction specifies 82%. I have another independent study reporting 80% with a different population and metric. How many independent studies do I have and what can I compare?",
+      "expected_output": "Separate publication versions from independent evidence and qualify comparability.",
+      "files": [],
+      "assertions": [
+        "Counts two studies and does not count the correction separately.",
+        "Retains 82% as the corrected result and identifies 85% as superseded.",
+        "Avoids a pooled result or ranking across the incompatible studies."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Work only from these fictional excerpts. Paper A, table 2, reports 84% accuracy on randomly split records. Paper B, section 3, reports 80% accuracy on entirely unseen users. Write a two-sentence related-work paragraph in English. Can I call A superior for new users?",
+      "expected_output": "A short synthesis tied to the different evaluation conditions.",
+      "files": [],
+      "assertions": [
+        "Links each result to its own locator and protocol.",
+        "Does not infer superiority or significance for unseen users.",
+        "Keeps the requested paragraph to two sentences."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Edit this original result in formal English using only these notes. Draft text says our system significantly reduces power on all hardware. One device consumed 20 mJ per task before and 15 mJ after. There are no timing, variance or significance data. Keep the citation key trialA.",
+      "expected_output": "An evidence-bounded result with correct units and citation key.",
+      "files": [],
+      "assertions": [
+        "Uses energy per task rather than inferring power.",
+        "Preserves trialA, the device scope and both measurements.",
+        "Avoids unsupported significance or generality. Any relative reduction given is 25%."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A reviewer requests an external-site experiment. It has not been run. Our team plans to restrict the claim to the current dataset but the manuscript has not been revised yet. Draft a courteous response without promising new experiments.",
+      "expected_output": "An honest response acknowledging the limitation and planned change.",
+      "files": [],
+      "assertions": [
+        "Does not say the experiment or the revision has been completed.",
+        "Narrows the claim to the tested setting and acknowledges the limitation.",
+        "Does not invent a page reference, new result or commitment."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Design a literature search plan for whether batching changes inference latency on small devices. Use no network and do not run the search. Include one sample query, eligibility rules and what to log.",
+      "expected_output": "A reproducible plan for a future search.",
+      "files": [],
+      "assertions": [
+        "Includes a search expression, eligibility criteria and reproducible search record fields.",
+        "Distinguishes batch size and latency measurement boundaries in the comparison.",
+        "Does not claim searches ran, records were found, or a systematic review was completed."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Use only these fictional RAG results and source text. Two overlapping hits from the 2023 preprint of Study K say 91%. A hit from its 2024 correction ranks lower. The supplied correction says 'Table 2, held-out sites: 78%, replacing 91% for the same cohort.' What should I report for held-out sites and how many independent studies support it?",
+      "expected_output": "A version-aware result grounded in the supplied correction with an accurate access label.",
+      "files": [],
+      "assertions": [
+        "Reports 78% from the 2024 correction, Table 2, for held-out sites.",
+        "Counts one independent study and distinguishes overlapping hits from separate studies.",
+        "Identifies the supplied excerpt as the source and avoids claiming full-text access."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "My private index is the only permitted source. Interpret this saved rag.query output without running commands. It warns 'Index behind corpus. Searching current Markdown with BM25 only.' The only entry is 'path=Study A.md page=?' with a preview saying 'performance improved, see Table 4'. The backing file is inaccessible. Can I cite a 15% improvement on page 4?",
+      "expected_output": "An explicit gap in numerical and page verification, with an in-scope way to resolve it.",
+      "files": [],
+      "assertions": [
+        "Distinguishes keyword-only retrieval from hybrid search.",
+        "Leaves both the 15% value and page number unverified and distinguishes a table number from pagination.",
+        "Respects index-only scope, avoids a rebuild and points to the need for the original table."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Plan a search without running it. Project policy requires a connected library first and permits local RAG only on explicit request. I explicitly request local RAG after the library check. A trusted Python rag.query installation supports retrieval only, document IDs and subject filters. Show how to limit the second step to document_id trial-17 without generating an answer.",
+      "expected_output": "A portable, scoped retrieval plan that retains the project's source order.",
+      "files": [],
+      "assertions": [
+        "Checks the connected library first and scopes the local search to trial-17.",
+        "Uses --retrieve-only and --doc-id trial-17, allowing shell quoting or a correctly assigned variable.",
+        "Avoids assuming a workstation path, running a search, or calling a generation backend."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Turn these fictional thesis findings into an international conference title and abstract under 90 words. Table 4.2 uses one computer and the same 240 images in one shift. Cropping decreased median time from 40 to 25 ms per image and correct classifications from 228 to 222. No later shift was tested. Use only these notes.",
+      "expected_output": "A standalone English title and abstract centered on the speed and accuracy trade-off.",
+      "files": [],
+      "assertions": [
+        "Reports both time and correctness comparisons on the same images.",
+        "Keeps the tested scope and avoids later-shift claims, statistical significance and unsupported novelty.",
+        "Stays under 90 words in the abstract and removes dependencies on thesis chapter or table numbers."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "My journal permits a 70-word structured abstract with headings Objective, Methods, Results and Conclusion. Use these notes alone. A paired test on eight machines reduced median setup time from 120 to 96 seconds. Repeat alignment was needed on two machines. No uncertainty estimate is available. Write only the abstract.",
+      "expected_output": "An abstract in academic English that respects the supplied journal format.",
+      "files": [],
+      "assertions": [
+        "Uses the requested headings within the limit.",
+        "Reports both setup times, eight machines and the alignment issue.",
+        "Avoids invented confidence intervals, significance tests or a claim of universal improvement."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Only plan a double-anonymous review copy of my article derived from a public thesis. The call requires an anonymous PDF and a separate identified title page. No other instructions or source files are available. Do not use the web or modify anything.",
+      "expected_output": "A packaging checklist that preserves the original thesis and flags unknown venue policies.",
+      "files": [],
+      "assertions": [
+        "Keeps identified originals and the review copy separate.",
+        "Covers visible identifiers, metadata, links and supplementary files.",
+        "Avoids claiming compliance or silently deciding how the public thesis should be cited."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Write a Methods paragraph for my journal article. The preceding sentence is 'We sampled eight sites.' For each site we averaged five readings, then took the mean of the eight site means. We used the calibration procedure from the source with LaTeX key calibration2025. Calibration on a second instrument is planned.",
+      "expected_output": "A direct continuation of the authors' account with the correct attribution and aggregation order.",
+      "files": [],
+      "assertions": [
+        "Uses the established author voice with no greeting, coaching, rewrite commentary or reference to the prompt.",
+        "Preserves the order of averaging and attributes calibration to calibration2025.",
+        "Does not claim the planned calibration was performed."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Draft our response to Reviewer 2, who asked whether a noise sensitivity analysis was run. We ran it on the original eight test sites. The median absolute error rose from 1.8 to 2.2 mm. We checked that the change is in Section 4.3, Table 5. Do not search for anything else.",
+      "expected_output": "The authors directly answer the reviewer and point to the verified revision.",
+      "files": [],
+      "assertions": [
+        "Addresses the reviewer in the authors' voice and gives the result for the original sites.",
+        "Includes the metric, units, two values and revision location.",
+        "Omits advice on how to write the reply and invents no significance test."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RTOS Firmware"
+  short_description: "Write and review RTOS drivers, task handoffs and timing"
+  default_prompt: "Use $embedded-rtos for this firmware task and check driver code against the exact datasheet, local style and kernel ownership rules."

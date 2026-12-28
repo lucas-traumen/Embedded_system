@@ -1,0 +1,10 @@
+services:
+  website_a:
+    image: website-lab:2.0
+    ports:
+      - "8030:3000"
+
+  website_b:
+    image: website-lab:2.0
+    ports:
+      - "8031:3000"

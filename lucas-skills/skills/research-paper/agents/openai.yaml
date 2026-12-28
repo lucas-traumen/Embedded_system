@@ -1,0 +1,4 @@
+interface:
+  display_name: "International Research Papers"
+  short_description: "Write and review international journal and conference papers"
+  default_prompt: "Use $research-paper to write this section in academic English from the authors’ perspective, ready for the manuscript."

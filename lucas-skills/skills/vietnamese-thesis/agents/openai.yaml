@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vietnamese Thesis"
+  short_description: "Write and review Vietnamese theses and capstone reports"
+  default_prompt: "Use $vietnamese-thesis to write this passage in the voice of the thesis author, ready to insert into the Vietnamese chapter."

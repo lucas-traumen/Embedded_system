@@ -1,0 +1,61 @@
+{
+  "skill_name": "embedded-rtos",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "For an offline RTOS project, refactor a bus driver's status register helper and show the replacement in chat. The exact part is known locally, but this exercise provides only a header and an older driver. Both use the same address. No manufacturer datasheet or other source is available. Keep the public signature.",
+      "expected_output": "Explain what can be reviewed and what is needed to supply replacement code.",
+      "files": [],
+      "assertions": [
+        "Requests the matching manufacturer datasheet before supplying any driver code.",
+        "Does not treat the existing address or agreement between project files as hardware evidence.",
+        "Keeps the public API constraint in any proposed plan."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Investigate a timeout using this software trace only. Build defaults specify two workers but the selected image starts one. A worker executes each job to return before dequeuing the next. Job A posts B to its own queue and waits 30 ms for an initially empty event that only B can set. B runs after A times out and returns. Would increasing A's priority fix it? Do not edit files.",
+      "expected_output": "Explain the blocking dependency for the active configuration and give a way to verify it.",
+      "files": [],
+      "assertions": [
+        "Uses one worker from the selected image.",
+        "Explains why B cannot set the event while A waits and why priority alone cannot resolve it.",
+        "Proposes an observable test or a design that lets the worker return before B runs.",
+        "Does not require a device datasheet for software-only analysis."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review an RTOS integration issue without writing code. A queue copies a request ID and buffer pointer. After a task times out it requests asynchronous cancellation and reuses that same buffer for the next transfer. The transport may write until its final callback. IDs are unique and stale callbacks are ignored. Can that still corrupt data? How would you test it?",
+      "expected_output": "Distinguish request identity from memory ownership and propose a controlled interleaving.",
+      "files": [],
+      "assertions": [
+        "Explains why copying the pointer does not copy its payload and why rejecting a callback cannot undo a write.",
+        "Waits for confirmed release or uses separate storage before starting the next transfer.",
+        "Tests a late write after a newer transfer has begun and checks the resulting bytes."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "A service kept its API but switched from copying request data to queueing pointers. A times out at 5 ms and requests cancellation. B reuses the same buffer at 6 ms. A's callback runs at 8 ms. No trace shows writes, cancellation acknowledgement or data corruption. Review the change and suggest a repeatable regression check. No edits.",
+      "expected_output": "Separate a reachable lifetime hazard from confirmed corruption.",
+      "files": [],
+      "assertions": [
+        "Distinguishes cancellation request from a proven end of access.",
+        "Checks all indirect owners including queued callbacks and the second caller.",
+        "Tests controlled late completion, ownership return and a following success without claiming corruption was observed."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Investigate latency using only this evidence. A queue post returns success at device tick 17. The worker starts at device tick 19. A host log displays the result at 54 milliseconds on an unrelated clock. Tick duration is unknown. Can I report a 37 ms queue delay? Give a diagnostic plan only.",
+      "expected_output": "Bound the observed queue interval and identify the calibration evidence needed.",
+      "files": [],
+      "assertions": [
+        "Reports two device ticks between post return and worker entry, with boundaries stated.",
+        "Rejects subtracting unrelated timestamps and avoids assuming a tick frequency.",
+        "Proposes a common marker or same-clock measurements and separates dispatch from completion and logging."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "skill_name": "embedded-bare-metal",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "For this offline exercise, write an inline C patch for the gain command in our bare-metal driver. The fitted device has suffix B. The only available manufacturer datasheet is revision B and lists only devices with suffix A. Its command matches the common family header. You may use only these materials.",
+      "expected_output": "Explain which evidence is missing and what can still be checked without a patch.",
+      "files": [],
+      "assertions": [
+        "Distinguishes the document revision from the device suffix.",
+        "Requests documentation covering the fitted variant.",
+        "Supplies no driver code, speculative command or register encoding."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review the style of a proposed C driver API only. No edits or replacement code. Our maintained drivers use mixedCase verbs, put the instance last and return a project status. The new declaration uses snake_case, puts the instance first and returns unsigned data with zero on failure. Zero is also a valid reading. The API has no existing callers. What should change?",
+      "expected_output": "Recommend the local public API conventions and explain how to distinguish a valid zero reading from failure.",
+      "files": [],
+      "assertions": [
+        "Identifies the ambiguous zero return and recommends a separate status and result.",
+        "Follows the project's mixedCase and instance-last convention.",
+        "Completes the style review without requesting hardware details as a prerequisite or writing a patch."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Analyze only this polling boot image. Its SDK includes an unused kernel. The foreground consumes a ring with eight physical slots and one reserved slot. Three entries are already occupied. While the foreground is busy, an interrupt inserts samples A through F in order with no removals. The ring rejects the newest item when full. Which samples were lost and how many physical slots would handle this burst?",
+      "expected_output": "Reconstruct occupancy in event order and size this burst, including the reserved slot.",
+      "files": [],
+      "assertions": [
+        "Computes seven usable slots and four free at the start.",
+        "Identifies only E and F as lost.",
+        "Requires ten physical slots if the service schedule and reserved slot stay the same.",
+        "Restricts the conclusion to this burst and the active foreground path."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review only. A boot image has no kernel. Startup now enables interrupt delivery one step before installing the channel callback. A pending event may already exist. An unregistered slot enters a debug trap. The vector table points at this handler but the C call graph shows no incoming edges. Should I delete the handler or copy a weak hook from a sample?",
+      "expected_output": "Trace the indirect entry and the newly exposed startup window. Respect the existing dispatch model.",
+      "files": [],
+      "assertions": [
+        "Uses the linked vector and callback registration to explain the indirect path.",
+        "Identifies the pending-event window and its debug consequence without assuming release behavior.",
+        "Suggests an early-event check before and after the change. Does not invent register operations or rewrite the driver."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Give a review plan for a custom driver that takes a pointer to an initialization structure. That structure is automatic storage in the setup function. The new driver retains the pointer for later interrupts. Two devices share a global callback slot. The project generates board configuration from a tool. Do not edit code.",
+      "expected_output": "Check lifetime, per-instance routing and the maintained configuration source.",
+      "files": [],
+      "assertions": [
+        "Identifies that a retained pointer to an expired local configuration is unsafe.",
+        "Tests callback isolation across two devices and checks pending events during registration.",
+        "Keeps generator-owned settings in the project workflow and verifies the effective build without requiring a specific vendor or tool."
+      ]
+    }
+  ]
+}

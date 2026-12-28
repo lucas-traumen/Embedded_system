@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bare-Metal Firmware"
+  short_description: "Write and review bare-metal drivers, loops and interrupts"
+  default_prompt: "Use $embedded-bare-metal for this firmware task and check driver code against the exact datasheet, local style and foreground timing."

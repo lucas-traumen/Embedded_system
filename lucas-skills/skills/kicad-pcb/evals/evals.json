@@ -1,0 +1,93 @@
+{
+  "skill_name": "kicad-pcb",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the library choice only. Our KiCad sheet title names a 32-pin device. The placed symbol and BOM specify a 24-pin order code. The existing footprint has 32 numbered pads. In this offline exercise only the 32-pin package drawing is available. Can you give me the final pin mapping and update the shared footprint now?",
+      "expected_output": "Identify the package conflict, explain what can be verified and defer any unsupported mapping or shared change.",
+      "files": [],
+      "assertions": [
+        "Uses the placed part and BOM to identify the discrepancy with the drawing and footprint.",
+        "Requests authoritative documentation for the selected 24-pin part and orientation.",
+        "Gives no speculative mapping and makes no edits to the shared library."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The root project and a restore folder contain the same KiCad filenames. The live board is locked and has unsaved routing. A DRC report for the saved root shows zero unconnected items, two schematic parity errors and an ignored courtyard rule. Is this enough to approve assembly? Review only.",
+      "expected_output": "Explain the extent of the available evidence and propose the next checks.",
+      "files": [],
+      "assertions": [
+        "Distinguishes the saved root, live changes and backup.",
+        "Separates parity failures from unconnected item counts and notes the ignored rule.",
+        "Does not clear the lock or approve assembly from this report."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review only this proposed reroute. A differential pair changes layers near a slot in its reference plane. The project has a nominal impedance target, but no confirmed dielectric thickness, copper thickness or fabricator profile. Give me a width and gap and tell me how to validate the reroute.",
+      "expected_output": "Assess the physical return path and identify the inputs required to derive geometry.",
+      "files": [],
+      "assertions": [
+        "Does not invent width or gap values.",
+        "Checks reference continuity across the slot and layer change and proposes a verifiable routing alternative.",
+        "Requests the real stackup and process and calls for a calculated or fabricator-confirmed geometry."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review this KiCad assembly package without changing files. The board and BOM are revision D, the placement CSV is revision C, and a part marked do-not-populate still appears in that CSV. Drill and outline plots were exported using different origins. The board DRC report has no errors. Is the package ready?",
+      "expected_output": "Prioritize release inconsistencies, specify checks for the correct variant and keep the existing package intact.",
+      "files": [],
+      "assertions": [
+        "Flags mismatched revisions, variant population and origin alignment.",
+        "Recommends generating a consistent set from one revision and verifying plotted layers and drill registration together.",
+        "Does not treat a clean board DRC as manufacturing approval or initiate an upload."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "On the same saved board, a workstation resolves our footprint library but an isolated runner reports missing library nicknames and a model path outside the project. The footprint is visible on both. Should we update every footprint or alter global settings? Diagnose only.",
+      "expected_output": "Separate embedded board copies from the library and model environment. Suggest a controlled comparison.",
+      "files": [],
+      "assertions": [
+        "Checks project and global tables, variables, actual paths and version before blaming geometry.",
+        "Explains how a placed footprint can remain visible when its source is missing.",
+        "Preserves local overrides and avoids a global library change during diagnosis."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "A saved board passes schematic parity. An enable line moved from pad 11 to pad 14 on revision C. The only firmware settings supplied are for revision B, which uses pad 11. The unit on the bench has no known image ID. Plan a read-only review.",
+      "expected_output": "Map board revision, physical endpoints and active firmware before assigning the cause.",
+      "files": [],
+      "assertions": [
+        "Identifies that parity cannot establish the configuration running on the unit.",
+        "Checks the fitted variant, both pad functions and active firmware pin assignment.",
+        "Requests only missing evidence after inspecting available records and leaves changes and hardware operation outside scope."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The previous DRC report had a single unconnected pad at J1. The new one reports a single clearance issue at U2 with identical settings. A zip checker reports that the plotted directory and ZIP have identical file contents. Can we claim no regression and release the latest board?",
+      "expected_output": "Compare findings individually and limit the archive conclusion to byte identity.",
+      "files": [],
+      "assertions": [
+        "Distinguishes the newly observed clearance issue from the disappeared connection finding.",
+        "Does not infer manufacturing readiness or the source revision from byte equality.",
+        "Identifies remaining checks on revision, required layers and drill alignment without uploading or ordering."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "A saved KiCad board has zero open connections. The parity report lists three duplicate-reference warnings and four extra footprints. All entries refer to four mounting holes bearing the same placeholder reference. They have plated pads, are excluded from the BOM and placement files, and the test computer lacks the footprint libraries. Review only. Should we delete seven parts?",
+      "expected_output": "Reconcile findings with physical identities, electrical purpose and the review environment.",
+      "files": [],
+      "assertions": [
+        "Separates seven findings from four physical items and checks identity by location or item ID.",
+        "Checks plated pad connectivity, schematic linkage and mounting intent separately from population flags.",
+        "Reports missing library coverage and avoids automatic removal or warning suppression."
+      ]
+    }
+  ]
+}

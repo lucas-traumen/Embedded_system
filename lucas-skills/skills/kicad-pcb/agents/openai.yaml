@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad PCB Design"
+  short_description: "Design and review KiCad boards, footprints and fabrication files"
+  default_prompt: "Use $kicad-pcb for this KiCad project, follow its design conventions and verify the affected connections and constraints."

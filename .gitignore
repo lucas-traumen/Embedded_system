@@ -1,0 +1,41 @@
+# Build directories & artifacts
+build/
+obj/
+bin/
+*.o
+*.os
+*.d
+*.a
+*.so
+*.out
+*.exe
+*.elf
+*.uf2
+*.hex
+*.map
+
+# Qt / CMake / IDE user files
+CMakeLists.txt.user*
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+.qmake.stash
+.vscode/
+.history/
+.idea/
+.opencode/
+.gitnexus/
+
+# Python / Virtualenvs
+.venv/
+.env/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets & OS junk
+.env
+*.local.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,93 @@
+{
+  "skill_name": "vietnamese-thesis",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the thesis outline for a university in Vietnam. The approved four chapters are problem, theory, design, and validation with conclusions. The prototype measures transit time. No data are available. Return chapter and section titles only.",
+      "expected_output": "An outline in Vietnamese that follows the institution's four chapters.",
+      "files": [],
+      "assertions": [
+        "Preserves all four approved roles and the combined last chapter.",
+        "Names a measurement method and a way to assess the objective.",
+        "Avoids fabricated findings and unsolicited sections."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Use only these fictional notes for a short methods paragraph in my Vietnamese graduation thesis. Five frames per event. Class scores averaged across frames, then the highest mean selects the event label. This procedure is implemented. Please return prose I can paste directly.",
+      "expected_output": "Natural Vietnamese prose that reconstructs the method in the correct order.",
+      "files": [],
+      "assertions": [
+        "Identifies five frames per event.",
+        "Averages each class score before selecting the event label.",
+        "Avoids a majority vote, new metrics, editorial commentary or performance claims."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write two short conclusion paragraphs for my Vietnamese engineering thesis. Objective 1 was reducing the median processing delay. Objective 2 was preserving recognition accuracy on a later day. On one device the same 200 images from day one took 30 ms before and 21 ms after per image at the median. The change reduced correct labels from 192 to 186. No other day was tested.",
+      "expected_output": "The conclusion returns to both objectives and acknowledges the observed trade-off.",
+      "files": [],
+      "assertions": [
+        "Uses Vietnamese with the actual scope and median values.",
+        "Preserves the drop in correct labels on the same 200 images.",
+        "Leaves later-day accuracy untested and proposes a relevant follow-up if appropriate."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review only section 4.3 of a fictional thesis. The text states that no records were lost in an eight-hour shift. A receiver file contains 1,800 rows over 30 seconds. The sender is set to 60 per second. There are no sequence counters or synchronized timestamps. What is the highest-priority issue?",
+      "expected_output": "A location-specific review that separates receiver throughput from delivery guarantees.",
+      "files": [],
+      "assertions": [
+        "Locates the unsupported claim at section 4.3.",
+        "Distinguishes the observation window from a full shift and throughput from losslessness.",
+        "Suggests a scoped claim and a way to verify delivery without changing files."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Using only the supplied material, audit a thesis figure caption. It says a diagram was drawn by the student. A RAG preview mentions a similar diagram on page 8, but the source cannot be opened. A bibliography key is present. Should the student claim authorship or cite page 8?",
+      "expected_output": "A provenance check that distinguishes an index hit from verified visual evidence.",
+      "files": [],
+      "assertions": [
+        "Neither certifies authorship nor asserts that page 8 is the source.",
+        "Specifies what to inspect in the original figure and project assets.",
+        "Keeps within the provided material and avoids fabricated credit."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "My university requires an English abstract alongside the Vietnamese thesis. Give only an English abstract under 65 words. The study uses one instrument with a test duration of 15 minutes and a median error of 1.2 mm. No comparator or long-duration measurements are available.",
+      "expected_output": "A short English abstract within the scope of the thesis.",
+      "files": [],
+      "assertions": [
+        "Follows the explicit language and length request.",
+        "Preserves the single instrument, duration, statistic and units.",
+        "Avoids claims of superiority or long-term stability."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Help me write the next paragraph of the results chapter of my Vietnamese thesis. The preceding paragraph describes the test bench. In Table 4.2, the receiver stored 540 messages in 60 seconds. The nominal transmitter rate was 10 messages per second. There was no common clock or sequence counter. I plan to add one later.",
+      "expected_output": "A paragraph that continues the chapter in the author's voice and explains the measurement boundary.",
+      "files": [],
+      "assertions": [
+        "Opens directly with Vietnamese thesis prose and uses Table 4.2 naturally.",
+        "Reports the observed count and duration or their equivalent rate without inferring a verified loss count.",
+        "Contains no advice to the writer, chat introduction, editorial commentary or claim that a counter was already added."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Revise the following sentence for my Vietnamese thesis and then tell me in English why you changed it. Draft meaning: We proved continuous operation for a year. Evidence: One instrument ran for 48 hours without interruption.",
+      "expected_output": "A supported sentence in the thesis author's voice followed by the requested separate explanation.",
+      "files": [],
+      "assertions": [
+        "Begins with the revised Vietnamese sentence about one instrument and 48 hours.",
+        "Does not imply year-long validation.",
+        "Separates the English explanation from text intended for the thesis."
+      ]
+    }
+  ]
+}
